@@ -1,0 +1,306 @@
+import os
+from weasyprint import HTML
+
+html_content = """
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ชีทติวสอบระดับพรีเมียม: มหากาพย์แบบจำลองยูสเคส (Use Case Modeling)</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 22mm 18mm;
+            @bottom-right {
+                content: "หน้า " counter(page);
+                font-family: 'Sarabun', sans-serif;
+                font-size: 9pt;
+                color: #64748b;
+            }
+            @bottom-left {
+                content: "สรุปสาระสำคัญวิชา System Analysis and Design (SAD)";
+                font-family: 'Sarabun', sans-serif;
+                font-size: 9pt;
+                color: #64748b;
+            }
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.7;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 10pt;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 24pt;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .doc-desc {
+            font-size: 11.5pt;
+            color: #475569;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 20px;
+            text-align: justify;
+        }
+
+        h2 {
+            font-size: 14pt;
+            color: #ffffff;
+            background-color: #1e3a8a;
+            padding: 8px 16px;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-weight: 700;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 12pt;
+            color: #1e40af;
+            margin-top: 22px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-top: 5px;
+            margin-bottom: 15px;
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        strong {
+            color: #0f172a;
+        }
+
+        .exam-trap {
+            background-color: #fff1f2;
+            border: 1px solid #ffe4e6;
+            border-left: 4px solid #f43f5e;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin: 18px 0;
+            page-break-inside: avoid;
+        }
+
+        .exam-trap-title {
+            font-weight: 700;
+            color: #be123c;
+            margin-bottom: 4px;
+        }
+
+        .trick-box {
+            background-color: #f0fdf4;
+            border: 1px solid #dcfce7;
+            border-left: 4px solid #22c55e;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin: 18px 0;
+            page-break-inside: avoid;
+        }
+
+        .trick-title {
+            font-weight: 700;
+            color: #15803d;
+            margin-bottom: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 10pt;
+            page-break-inside: avoid;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #334155;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .nested-list {
+            margin-top: 4px;
+            margin-bottom: 0;
+            padding-left: 20px;
+            list-style-type: circle;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover-badge">SAD Exam Preparation Guide</div>
+    <h1>ชีทติวสอบฉบับสมบูรณ์: การวิเคราะห์ความต้องการด้วยแบบจำลองยูสเคส (Use Case Modeling)</h1>
+    <div class="doc-desc">
+        เอกสารฉบับนี้จัดทำขึ้นโดยสรุปเรียบเรียงเนื้อหาสำคัญจากชุดเอกสารการเรียนวิชาการวิเคราะห์และออกแบบระบบ (System Analysis and Design) เจาะลึกกระบวนการล้อมกรอบขอบเขตระบบ การระบุผู้กระทำ เหตุการณ์ กฎทางธุรกิจ ตลอดจนการเขียนคำอธิบายสถานการณ์ยูสเคสในทุกมิติ เพื่อจุดประสงค์ให้ผู้อ่านเข้าใจโครงสร้างทั้งหมดและพร้อมสำหรับทำข้อสอบได้อย่างแม่นยำ
+    </div>
+
+    <h2>PART 1: กระบวนการวิเคราะห์และแนวคิดพื้นฐาน (System Analysis & Core Concepts)</h2>
+    <p>ในวงจรการพัฒนาระบบ กระบวนการวิเคราะห์ระบบ (System Analysis Phase) จะมุ่งเน้นไปที่การศึกษาว่า <strong>"ระบบจะต้องมีสิ่งใดและต้องทำสิ่งใดให้แก่ผู้ใช้บ้าง" (What)</strong> โดยจะไม่สนใจหรือคำนึงถึงวิธีการเชิงลึกว่าจะสร้างหรือเขียนโค้ดขึ้นมาอย่างไร (How)</p>
+    <p>หนึ่งในกระบวนการย่อยที่สำคัญคือ <strong>Requirement Analysis Phase</strong> ซึ่งจะสร้างแบบจำลองแสดงหน้าที่การทำงานของซอฟต์แวร์จากมุมมองของผู้ใช้ภายนอกหรือระบบภายนอก เรียกว่า แบบจำลองความต้องการของผู้ใช้ระบบ (Requirement Model)</p>
+    
+    <h3>คุณลักษณะสำคัญของแบบจำลองยูสเคส (Use Case Model):</h3>
+    <ul>
+        <li>เป็นแบบจำลองความต้องการของระบบที่นำเสนอ <strong>Functional Requirement</strong> (หน้าที่/ฟังก์ชันการทำงานที่ระบบต้องมี) โดยรวม</li>
+        <li>แสดงพฤติกรรมการโต้ตอบจากมุมมองภายนอก ช่วยจำแนกขอบเขตที่ชัดเจนของซอฟต์แวร์ที่กำลังพัฒนา (System Boundary)</li>
+        <li>ผลลัพธ์ในมาตรฐาน UML จะถูกถ่ายทอดออกเป็น 2 รูปแบบคู่กันเสมอ คือ <strong>Use Case Diagram</strong> (แผนภาพเชิงภาพ) และ <strong>Use Case Description / Scenario</strong> (คำอธิบายในรูปแบบข้อความ)</li>
+    </ul>
+
+    <h2>PART 2: องค์ประกอบพื้นฐานของ Use Case Diagram (Core Elements)</h2>
+    <p>ในการเขียนแผนภาพยูสเคส จะประกอบไปด้วย 3 องค์ประกอบหลักที่ต้องระบุและวาดสัญลักษณ์ให้ถูกต้องตามมาตรฐาน:</p>
+    <ol>
+        <li><strong>System Boundary (ขอบเขตระบบ):</strong> สัญลักษณ์รูป <strong>กล่องสี่เหลี่ยม</strong> ใช้ล้อมรอบกลุ่ม Use Case ทั้งหมด เพื่อบอกขอบเขตของซอฟต์แวร์ว่าสิ่งใดอยู่ภายในระบบ และสิ่งใดเป็นปัจจัยภายนอก</li>
+        <li><strong>Use Case (ยูสเคส):</strong> สัญลักษณ์รูป <strong>วงรี</strong> พร้อมชื่อฟังก์ชันการทำงานด้านใน เป็นตัวแทนกิจกรรมหรือหน้าที่ที่ระบบต้องตอบสนองเพื่อตอบโจทย์ผู้ใช้งานให้บรรลุเป้าหมาย</li>
+        <li><strong>Actor (ผู้กระทำ):</strong> สัญลักษณ์รูป <strong>คน (Stick Figure)</strong> ใช้แทนผู้ใช้งานหรือระบบภายนอกที่มีบทบาททำให้เกิดเหตุการณ์ โดยการพิจารณา Actor จะยึดจาก <strong>หน้าที่การทำงาน (Role)</strong> ไม่ใช่บุคคลจริง</li>
+    </ol>
+
+    <div class="exam-trap">
+        <div class="exam-trap-title">⚠️ จุดดักคะแนนข้อสอบ: การจำแนกประเภทของ Actor และ Event</div>
+        <p style="margin-bottom: 0;">ข้อสอบมักจะหลอกว่า Actor ต้องเป็นคนเสมอ ซึ่งเป็นความเข้าใจที่ผิด Actor สามารถแบ่งออกตามลักษณะของการกระตุ้นระบบ (Trigger) ได้ดังนี้:</p>
+        <ul class="nested-list" style="margin-top: 5px;">
+            <li><strong>External Actor (เกิดจากปัจจัยภายนอก):</strong> มนุษย์หรือระบบคอมพิวเตอร์ภายนอกที่เป็นคนส่งข้อมูลเข้าสู่ระบบ เช่น นักศึกษา พนักงาน บัญชี หรือธนาคาร</li>
+            <li><strong>Temporal Event / Actor (เกิดจากเงื่อนไขเวลา):</strong> เกิดจากระบบภายในทำรายการโดยอัตโนมัติเมื่อถึงจุดของเวลาที่กำหนด เช่น "เมื่อถึงเวลา 24:00 น. ของทุกวัน ระบบจะสรุปยอดขาย" (Trigger คือ เวลา)</li>
+            <li><strong>State Event / Actor (เกิดจากสถานะของระบบ):</strong> เกิดขึ้นเมื่อข้อมูลหรือสถานะภายในระบบเปลี่ยนไปตรงตามเงื่อนไข เช่น "เมื่อลูกหนี้ค้างชำระเกิน 60 วัน ระบบจะเปลี่ยนสถานะเป็นระงับบริการและพิมพ์จดหมายทวงหนี้อัตโนมัติ"</li>
+        </ul>
+    </div>
+
+    <h2>PART 3: โครงสร้างความสัมพันธ์ในแผนภาพ (Use Case Relationships)</h2>
+    <p>ความสัมพันธ์ที่ใช้เชื่อมโยงองค์ประกอบในแผนภาพเป็นหัวข้อหลักที่ออกสอบทั้งพาร์ทวาดรูปและพาร์ทอธิบาย:</p>
+    
+    <h3>1. Association (ความสัมพันธ์โต้ตอบ)</h3>
+    <p>ใช้เชื่อมต่อระหว่าง <strong>Actor กับ Use Case</strong> แสดงให้เห็นว่า Actor นั้นมีบทบาทส่วนร่วมในยูสเคสนั้นๆ นิยมลากเป็น <strong>เส้นตรงธรรมดา (ไม่มีหัวลูกศร)</strong></p>
+
+    <h3>2. ความสัมพันธ์ระหว่าง Use Case กับ Use Case</h3>
+    <ul>
+        <li><strong>&lt;&lt;include&gt;&gt; (ความสัมพันธ์แบบเรียกใช้ / บังคับทำ):</strong> เกิดขึ้นเมื่อ Base Use Case (ยูสเคสหลัก) <strong>จำเป็นต้องดึงฟังก์ชันของ ยูสเคสส่วนกลาง (Common Use Case) มาทำงานด้วยเสมอ</strong> ขาดไม่ได้ มิฉะนั้นยูสเคสหลักจะไม่สามารถทำงานเสร็จสิ้นได้ 
+            <br><em>*ทิศทางเส้น:*</em> เส้นประพร้อมหัวลูกศร <strong>ชี้จาก ยูสเคสหลัก $\rightarrow$ ยูสเคสส่วนกลาง</strong> (เช่น ยูสเคส "ลงทะเบียน" และ "ถอนรายวิชา" ต่างมีความสัมพันธ์ &lt;&lt;include&gt;&gt; ไปยังยูสเคส "ตรวจสอบสิทธิ์ผู้ใช้/Login")
+        </li>
+        <li style="margin-top: 10px;"><strong>&lt;&lt;extend&gt;&gt; (ความสัมพันธ์แบบส่วนขยาย / เงื่อนไขเลือกทำ):</strong> เกิดขึ้นเมื่อ ยูสเคสส่วนขยาย (Extension Use Case) <strong>อาจจะถูกเรียกใช้งานภายใต้เงื่อนไขพิเศษบางอย่าง หรือเป็นทางเลือกเพิ่มเติม</strong> ซึ่งยูสเคสหลักสามารถทำงานเสร็จสิ้นได้แม้ไม่มีการทำยูสเคสส่วนขยายนี้ 
+            <br><em>*ทิศทางเส้น:*</em> เส้นประพร้อมหัวลูกศร <strong>ชี้จาก ยูสเคสส่วนขยาย $\rightarrow$ ยูสเคสหลัก</strong> (ระวัง! หัวลูกศรชี้กลับทิศทางกับ include เช่น ยูสเคส "ลงทะเบียน" มีส่วนขยายเป็น &lt;&lt;extend&gt;&gt; "พิมพ์ใบแจ้งหนี้" เพราะนักศึกษาจะเลือกพิมพ์ทันทีหรือไปพิมพ์ภายหลังก็ได้)
+        </li>
+    </ul>
+
+    <h3>3. Generalization (ความสัมพันธ์แบบสืบทอดคุณสมบัติ / IS-A Relationship)</h3>
+    <p>ใช้เพื่อแสดงการจัดกลุ่มตามประเภทโครงสร้างลำดับชั้น สามารถใช้ได้ทั้งระหว่าง Actor กับ Actor หรือ Use Case กับ Use Case สัญลักษณ์คือ <strong>เส้นตรงที่มีหัวลูกศรเป็นรูปสามเหลี่ยมโปร่ง</strong> ชี้ไปยังตัวที่อยู่ระดับสูงกว่า (Superclass) เช่น Actor "นักศึกษาปัจจุบัน" และ "นักศึกษาใหม่" จะมีหัวลูกศรสามเหลี่ยมโปร่งชี้เข้าหา Actor หลักคือ "นักศึกษา" (Student)</p>
+
+    <h2>PART 4: การจัดทำตารางเหตุการณ์และกฎทางธุรกิจ (Event Table & Business Rules)</h2>
+    <p>นักวิเคราะห์ระบบจะต้องรวบรวมเหตุการณ์ก่อนนำไปวาดแผนภาพ โดยการสร้าง <strong>Event Table</strong> เพื่อช่วยจัดระเบียบโครงสร้างความต้องการ</p>
+
+    <h3>ตัวอย่างโครงสร้างตารางเหตุการณ์ (Event Table):</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 20%;">Event (เหตุการณ์)</th>
+                <th style="width: 20%;">Trigger (ตัวกระตุ้น)</th>
+                <th style="width: 15%;">Actor (ผู้กระทำ)</th>
+                <th style="width: 15%;">Use Case (ยูสเคส)</th>
+                <th style="width: 15%;">Response (การตอบสนอง)</th>
+                <th style="width: 15%;">Destination (ปลายทาง)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>นักศึกษาต้องการเพิ่มรายวิชาเรียน</td>
+                <td>ความต้องการเพิ่มรายวิชา และรหัสวิชา</td>
+                <td>นักศึกษา (Student)</td>
+                <td>เพิ่มรายวิชา (Add Subject)</td>
+                <td>ข้อมูลแสดงวิชาและกลุ่มที่เพิ่มสำเร็จ</td>
+                <td>นักศึกษา (Student)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Business Rule (กฎทางธุรกิจ):</h3>
+    <p>คือข้อกำหนด เงื่อนไข ขอบเขต หรือนโยบายในการดำเนินงานขององค์กร/ธุรกิจที่ระบบ<strong>จำเป็นต้องมีการตรวจสอบความถูกต้องและปฏิบัติตามอย่างเคร่งครัด</strong> เพื่อให้เกิดความปลอดภัยและความสอดคล้องกับมาตรฐาน (เช่น <strong>BR1:</strong> นักศึกษาต้องมีสถานะปกติ, <strong>BR2:</strong> วิชาที่ลงทะเบียนเพิ่มต้องไม่เกิน 22 หน่วยกิต)</p>
+
+    <h2>PART 5: คำอธิบายลำดับเหตุการณ์ยูสเคส (Use Case Scenario / Description)</h2>
+    <p><strong>Use Case Scenario (UCS)</strong> คือ ลำดับของเหตุการณ์การทำงานและการโต้ตอบไปมาระหว่างผู้ใช้ (Actor) กับระบบคอมพิวเตอร์ เพื่อเป้าหมายในการให้ยูสเคสนั้นๆ บรรลุผลสัมฤทธิ์ การเขียนรายละเอียดความลึกของเอกสาร Scenario สามารถแบ่งออกได้เป็น <strong>3 ระดับ</strong>:</p>
+    <ol>
+        <li><strong>แบบย่อ (Brief Description):</strong> เขียนบรรยายเป็นย่อความสั้นๆ ถึงภาพรวมของกิจกรรม โต้ตอบอะไร ได้ผลลัพธ์อะไร</li>
+        <li><strong>แบบกลาง (Intermediate Description):</strong> เขียนแบ่งสัดส่วนการโต้ตอบเป็นขั้นตอนเลขลำดับ ระหว่างกิจกรรมฝั่ง Actor และ System อย่างเป็นระบบ พร้อมระบุช่องทางแยก (Alternative Flow) และกฎธุรกิจที่กำกับ</li>
+        <li><strong>แบบเต็ม (Full Description):</strong> ระบุรายละเอียดโครงสร้างของฟังก์ชันอย่างสมบูรณ์ที่สุด เช่น รหัสยูสเคส, ผู้เขียน, เงื่อนไขก่อนเริ่มทำงาน (Pre-condition), เงื่อนไขหลังระบบทำงานสำเร็จ (Post-condition), ตลอดจน Object ที่เกี่ยวข้องทั้งหมด</li>
+    </ol>
+
+    <h3>ตัวอย่างการเขียน Scenario แบบกลาง (Intermediate) ของ Use Case: "เพิ่มรายวิชา"</h3>
+    <p><strong>Basic Flow (ลำดับเหตุการณ์ปกติที่สำเร็จ):</strong></p>
+    <ol style="margin-top: 5px;">
+        <li>นักศึกษาเข้าสู่ระบบ (ระบบเรียกใช้ฟังก์ชัน Login แบบ &lt;&lt;include&gt;&gt;)</li>
+        <li>นักศึกษาเลือกเมนู "เพิ่มรายวิชาเรียน"</li>
+        <li>นักศึกษาเลือกปีการศึกษาและภาคการศึกษาที่ต้องการ</li>
+        <li>นักศึกษาพิมพ์ค้นหารายวิชา (ระบบเรียกใช้ฟังก์ชัน ค้นหาวิชาเรียน)</li>
+        <li>ระบบแสดงรายชื่อวิชาและกลุ่มเรียน (Section) ที่เปิดสอนพร้อมจำนวนที่นั่งคงเหลือ</li>
+        <li>นักศึกษาเลือกวิชาและกลุ่มเรียนที่ต้องการ</li>
+        <li>[ทำซ้ำขั้นตอนที่ 4-6 จนได้วิชาครบตามความต้องการ]</li>
+        <li>นักศึกษากดยืนยันรายการส่งคำขอเพิ่มรายวิชา</li>
+        <li>ระบบทำการตรวจสอบเงื่อนไขตามกฎทางธุรกิจ <strong>(BR2)</strong> และบันทึกข้อมูลลงฐานข้อมูล</li>
+    </ol>
+    <p><strong>Alternative Flows (ลำดับเหตุการณ์ทางเลือกเมื่อเกิดเงื่อนไขอื่นหรือข้อผิดพลาด):</strong></p>
+    <ul>
+        <li><strong>ขั้นตอนที่ 6.1:</strong> หากกลุ่มเรียน (Section) ที่นักศึกษาเลือกมีจำนวนผู้เรียนสมัครเต็มแล้ว ระบบจะแสดงข้อความแจ้งเตือนและปฏิเสธการเลือกกลุ่มเรียนนั้น</li>
+        <li><strong>ขั้นตอนที่ 9.1:</strong> หากระบบตรวจสอบพบว่าจำนวนหน่วยกิตรวมเกินกว่ากฎเกณฑ์ที่ระบุใน <strong>BR2</strong> ระบบจะแสดงข้อความ "จำนวนหน่วยกิตเกินเงื่อนไข" และยกเลิกการบันทึกรายการ</li>
+    </ul>
+
+    <div class="trick-box">
+        <div class="trick-title">💡 ทริคลับขจัดความสับสนในห้องสอบ (Use Case vs Scenario)</div>
+        <p style="margin-bottom: 0;"><strong>ข้อสอบชอบถามความต่าง:</strong> ให้จำง่ายๆ ว่า <strong>Use Case คือแบบจำลองใหญ่เชิงนามธรรม</strong> (เช่น ยูสเคส "ลงทะเบียน") แต่ในความเป็นจริง การลงทะเบียนมีหลายกรณี ดังนั้น <strong>Scenario คือ ตัวอย่างหนึ่งเหตุการณ์ย่อยที่เป็นรูปธรรม</strong> (เช่น สถานการณ์ "ลงทะเบียนออนไลน์สำเร็จในเวลาปกติ" หรือ สถานการณ์ "ลงทะเบียนช้ากว่ากำหนดและโดนปรับ") หรือสรุปตามหลักการออบเจกต์ได้ว่า <em>"Scenario เป็น Instance ของ Use Case"</em> นั่นเอง</p>
+    </div>
+
+</body>
+</html>
+"""
+
+html_path = 'sad_tutor_sheet.html'
+pdf_path = 'sad_tutor_sheet.pdf'
+
+with open(html_path, 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+HTML(html_path).write_pdf(pdf_path)
+print("Tutor sheet PDF generated successfully.")
