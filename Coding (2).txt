@@ -9,6 +9,10 @@ git status เชฟงาน
 git commit -m "frist" การสั่งบันทึกความเปลี่ยนแปลงของไฟล์ในโปรเจกต์ (ที่สั่ง git add ไว้แล้ว) ลงในระบบ Git โดยตั้งข้อความอธิบายการบันทึก (Commit Message) ว่า "first"
 
 git pull origin main --allow-unrelated-histories
+
+git pull origin --no-rebase --allow-unrelated-histories
+git remote remove origin เปลี่ยนการ push เข้าบัญชีตัวเอง
+
 ดึงรหัสหรือไฟล์จาก Branch main บน Remote Repository (origin) มาควบรวม (Merge) เข้ากับ Branch ปัจจุบัน
 
 git Clone ตามด้วยเว็บ  ไว้copy งาน 
