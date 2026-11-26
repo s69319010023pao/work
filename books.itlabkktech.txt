@@ -5,3 +5,4 @@ VMware
 ไอดี std23
 รหัส 1234
 1
+node ./node_modules/vite/bin/vite.jsรันเว็บโรงเรียน
