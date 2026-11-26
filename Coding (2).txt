@@ -21,4 +21,7 @@ git push ดึงงานเข้าgithub
 cls ลบที่เขียนไว้ให้สั้นลง เขียนใหม่
 
 
+node ./node_modules/vite/bin/vite.jsรันเว็บโรงเรียน
+
+
 
